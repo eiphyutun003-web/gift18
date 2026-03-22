@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Thingyan!</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #1a1a1a;
+            color: gold;
+            font-family: 'Pyidaungsu', sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        /* ပန်းပွင့်ကြွေတဲ့ Animation */
+        .flower {
+            position: absolute;
+            top: -50px;
+            font-size: 20px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* စာသား Animation */
+        h1 {
+            text-align: center;
+            text-shadow: 0 0 10px yellow;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px gold; }
+            to { text-shadow: 0 0 20px yellow, 0 0 30px orange; }
+        }
+
+        #bowl {
+            width: 150px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #bowl:active { transform: scale(0.9); }
+
+        /* ရေပက်တဲ့ Animation */
+        #splash {
+            display: none;
+            position: absolute;
+            width: 250px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1>မင်းကို ရေလောင်းပါရစေ 💦</h1>
+        <img id="bowl" src="https://cdn-icons-png.flaticon.com/512/3100/3100231.png" alt="Water Bowl">
+        <p>အိုးလေးကို နှိပ်ပြီး ရေပက်လိုက်ပါ!</p>
+    </div>
+
+    <img id="splash" src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJmZzR6NHR4M3B6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R&ep=v1_gifs_search&rid=giphy.gif&ct=g" alt="Splash">
+
+    <audio id="waterSound" src="https://www.myinstants.com/media/sounds/water-splash.mp3"></audio>
+
+    <script>
+        // ပန်းပွင့်လေးတွေ ဖန်တီးခြင်း
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.innerText = '🌼'; // ပိတောက်ဖူးအစားသုံးထားသည်
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(flower);
+            setTimeout(() => flower.remove(), 5000);
+        }
+        setInterval(createFlower, 300);
+
+        // ရေပက်တဲ့ Function
+        const bowl = document.getElementById('bowl');
+        const splash = document.getElementById('splash');
+        const sound = document.getElementById('waterSound');
+
+        bowl.onclick = function() {
+            sound.play();
+            splash.style.display = 'block';
+            setTimeout(() => {
+                splash.style.display = 'none';
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
